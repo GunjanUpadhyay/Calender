@@ -71,7 +71,7 @@ const HeroHeader = ({ currentDate, onNext, onPrev, onDateChange }) => {
                     key={month}
                     className={styles.dateInfo}
                 >
-                    <span className={year === 2022 ? styles.yearHighlight : styles.year}>{year}</span>
+                    <span className={year === 2026 ? styles.yearHighlight : styles.year}>{year}</span>
                     <h1 className={styles.monthName}>{month}</h1>
                 </motion.div>
             </div>
