@@ -1,0 +1,111 @@
+.container {
+    width: 100%;
+}
+
+.weekHeader {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 1.5rem;
+}
+
+.weekDay {
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.weekDay:nth-child(6),
+.weekDay:nth-child(7) {
+    color: var(--color-accent);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.dayCell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: all 0.3s var(--transition-normal);
+    color: var(--color-text-main);
+    position: relative;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dayCell:hover:not(.empty) {
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    color: var(--color-primary);
+}
+
+.empty {
+    cursor: default;
+    background: transparent;
+    border: none;
+}
+
+/* Selection States */
+.start,
+.end {
+    background: var(--grad-primary) !important;
+    color: var(--color-white) !important;
+    font-weight: 700;
+    box-shadow: 0 8px 16px var(--color-primary-glow) !important;
+    border: none !important;
+    z-index: 2;
+}
+
+.range {
+    background: var(--color-primary-light) !important;
+    color: var(--color-primary) !important;
+    border-radius: 0;
+    border-top: 1px solid var(--color-primary-glow) !important;
+    border-bottom: 1px solid var(--color-primary-glow) !important;
+}
+
+.glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--color-primary);
+    filter: blur(15px);
+    opacity: 0.3;
+    z-index: -1;
+    border-radius: inherit;
+}
+
+.dayCell:nth-child(7n),
+.dayCell:nth-child(7n-1) {
+    color: var(--color-accent);
+}
+
+.dayCell:nth-child(7n).start,
+.dayCell:nth-child(7n-1).start,
+.dayCell:nth-child(7n).end,
+.dayCell:nth-child(7n-1).end {
+    color: var(--color-white);
+}
+
+@media (max-width: 640px) {
+    .dayCell {
+        font-size: 0.9rem;
+    }
+
+    .grid {
+        gap: 4px;
+    }
+}
