@@ -15,6 +15,7 @@ A masterpiece of frontend engineering that brings a physical wall calendar to li
 1. `npm install`
 2. `npm run dev`
 3. View the masterpiece at `http://localhost:5173`.
+4. Live Link : https://calender-fawn.vercel.app/
 
 ## 🛠 Built With
 
