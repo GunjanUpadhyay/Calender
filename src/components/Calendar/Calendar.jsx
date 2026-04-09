@@ -6,7 +6,8 @@ import NotesSection from './Notes/NotesSection';
 import styles from './Calendar.module.css';
 
 const Calendar = () => {
-    const [currentDate, setCurrentDate] = useState(new Date(2022, 0, 1));
+    // const [currentDate, setCurrentDate] = useState(new Date(2026, 0, 1));
+    const [currentDate, setCurrentDate] = useState(new Date());
     const [selection, setSelection] = useState({ start: null, end: null });
     const [notes, setNotes] = useState(() => {
         const saved = localStorage.getItem('calendar_notes');
